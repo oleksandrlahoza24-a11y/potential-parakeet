@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Tiles App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0idXJsKCNncmFkaWVudDBfbGluZWFyXzFfMCkiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQwX2xpbmVhcl8xXzAiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjY3RUFBIi8+CjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzc2NEJBMiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOCIvPgo8cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcng9IjEiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNiIvPgo8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZWRoPSI4IiBoZWlnaHQ9IjgiIHJ4PSIxIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjQiLz4KPHN2ZyB4PSIxNCIgeT0iMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjY3ZWEiIHN0cm9rZS13aWR0aD0iMC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNMTIgMkMxMy4xIDIgMTQgMi45IDE0IDRWMTZDMTQgMTcuMSAxMy4xIDE4IDkgMThDNC45IDE4IDQgMTcuMSA0IDE2VjRDNCAyLjkgNC45IDIgNiAyQzEwLjIgMiAxMiAyIDEyIDJaIi8+CjxwYXRoIGQ9Ik0xNiA4VjE2QzE2IDE3LjEgMTUuMSAxOCAxMiAxOEMxMCAxOCA5IDE3LjEgOSAxNlY4QzkgNi45IDkuOSA2IDEyIDZDMTMuMSA2IDE0IDYuOSAxNCA4SDE2Ij4KPHBhdGggZD0iTTEyIDIwVjIyIi8+CjwvcGF0aD4KPHN2Zz4KPHN2Zz4K" type="image/svg+xml">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Link Tiles</h1>
+        <button id="settingsBtn" class="settings-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 1L13.09 3.26L15.5 2.5L16.24 4.91L18.5 6L17.74 8.41L19.5 10.5L17.41 11.26L18.5 13.5L16.41 14.26L15.5 16.5L13.09 15.74L12 18L10.91 15.74L8.5 16.5L7.76 14.09L5.5 13L6.26 10.59L4.5 8.5L6.59 7.74L5.5 5.5L7.59 4.74L8.5 2.5L10.91 3.26L12 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </button>
+    </header>
+    <div class="container">
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Search tiles...">
+        </div>
+        <div class="input-section">
+            <input type="url" id="linkInput" placeholder="Paste your link here" required>
+            <input type="text" id="categoryInput" placeholder="Category (optional)">
+            <button id="addTileBtn">Add Tile</button>
+        </div>
+        <div id="tilesContainer" class="tiles-container">
+            <!-- Tiles will be added here -->
+        </div>
+    </div>
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Settings</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="general">General</button>
+                <button class="tab-btn" data-tab="appearance">Appearance</button>
+                <button class="tab-btn" data-tab="advanced">Advanced</button>
+                <button class="tab-btn" data-tab="device">Device</button>
+                <button class="tab-btn" data-tab="feedback">Feedback</button>
+                <button class="tab-btn" data-tab="friends">Friends</button>
+            </div>
+            <div class="tab-content">
+                <div id="general" class="tab-pane active">
+                    <label>
+                        <input type="checkbox" id="darkThemeToggle"> Dark Theme
+                    </label>
+                    <label>
+                        <input type="checkbox" id="showTextToggle"> Show Link Text
+                    </label>
+                    <label>
+                        <input type="checkbox" id="autoSaveToggle"> Auto-save Tiles
+                    </label>
+                    <button id="showTutorialBtn">Show Tutorial</button>
+                </div>
+                <div id="appearance" class="tab-pane">
+                    <label>Tile Size:
+                        <select id="tileSizeSelect">
+                            <option value="small">Small</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </label>
+                    <label>Grid Columns:
+                        <input type="range" id="gridColumnsRange" min="2" max="6" value="4">
+                        <span id="columnsValue">4</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="advancedRenderingToggle"> Advanced Rendering
+                    </label>
+                </div>
+                <div id="advanced" class="tab-pane">
+                    <button id="exportTilesBtn">Export Tiles</button>
+                    <button id="importTilesBtn">Import Tiles</button>
+                    <button id="clearAllBtn">Clear All Tiles</button>
+                </div>
+                <div id="device" class="tab-pane">
+                    <h3>Device Specific</h3>
+                    <div id="ipadInstallSection" style="display: none;">
+                        <p>Install this app as a native app on your iPad for a better experience.</p>
+                        <button id="installAppBtn">Install as App</button>
+                    </div>
+                    <p id="otherDeviceMsg">No device-specific options available.</p>
+                </div>
+                <div id="credits" class="tab-pane">
+                    <h3>Credits</h3>
+                    <p>Developed by Oleksandr</p>
+                    <p>With slight help from GitHub Copilot</p>
+                </div>
+                <div id="feedback" class="tab-pane">
+                    <h3>Send us your feedback</h3>
+                    <form id="feedbackForm">
+                        <input type="text" id="feedbackName" placeholder="Your Name" required>
+                        <textarea id="feedbackMessage" placeholder="Your Feedback" rows="4" required></textarea>
+                        <button type="submit">Send Feedback</button>
+                    </form>
+                </div>
+                <div id="friends" class="tab-pane">
+                    <h3>Your User ID: <span id="userIdDisplay"></span></h3>
+                    <button id="shareTilesBtn">Share My Tiles</button>
+                    <h4>Add Friend</h4>
+                    <input type="text" id="friendIdInput" placeholder="Friend's User ID">
+                    <button id="addFriendBtn">Add Friend</button>
+                    <textarea id="importFriendTiles" placeholder="Paste friend's shared tiles JSON here" rows="4"></textarea>
+                    <button id="importFriendTilesBtn">Import Friend's Tiles</button>
+                    <div id="friendsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
